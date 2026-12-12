@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Cairo', 'Tajawal', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overscroll-behavior-y: contain;
+  }
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compositor-only (transform + opacity) 60fps animations <= 220ms */
+@keyframes posFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes posSheetUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes posFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes posScalePop {
+  0% {
+    transform: scale3d(0.97, 0.97, 1);
+  }
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.animate-pos-view {
+  animation: posFadeSlideUp 180ms var(--ease-snappy) both;
+}
+
+.animate-pos-sheet {
+  animation: posSheetUp 210ms var(--ease-snappy) both;
+}
+
+.animate-pos-backdrop {
+  animation: posFadeIn 160ms ease-out both;
+}
+
+.animate-pos-pop {
+  animation: posScalePop 160ms var(--ease-snappy) both;
+}
+
+.touch-press {
+  transition: transform 150ms var(--ease-snappy), opacity 150ms ease-out;
+  will-change: transform;
+}
+
+.touch-press:active:not(:disabled) {
+  transform: scale3d(0.97, 0.97, 1);
+}
+
+/* Hide scrollbars cleanly for horizontal category rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pos-view,
+  .animate-pos-sheet,
+  .animate-pos-backdrop,
+  .animate-pos-pop,
+  .touch-press {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Dedicated body-level print portal (hidden on screen, sole content on print) */
+#kashi-print-portal {
+  display: none;
+}
+
+/* 80mm Thermal Receipt Print Styles */
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 3mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body.kashi-has-print-portal > #root {
+    display: none !important;
+  }
+
+  body.kashi-has-print-portal > #kashi-print-portal {
+    display: block !important;
+    width: 74mm !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 2mm !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+    overflow-wrap: break-word !important;
+  }
+
+  body:not(.kashi-has-print-portal) .no-print {
+    display: none !important;
+  }
+
+  body:not(.kashi-has-print-portal) * {
+    transform: none !important;
+    animation: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .thermal-receipt-print-area {
+    width: 74mm !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 2mm !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
